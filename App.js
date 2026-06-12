@@ -1,20 +1,30 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import 'react-native-gesture-handler';
+import React, { useContext } from 'react';
+import { Provider as PaperProvider } from 'react-native-paper';
+
+import { AuthProvider } from './src/context/AuthContext';
+import { ExpenseProvider, ExpenseContext } from './src/context/ExpenseContext';
+import AppNavigator from './src/navigation/AppNavigator';
+import { paperLightTheme, paperDarkTheme } from './src/utils/theme';
+
+// Wrapper component to access context and set the appropriate Paper theme
+const MainApp = () => {
+  const { isDarkMode } = useContext(ExpenseContext);
+  const paperTheme = isDarkMode ? paperDarkTheme : paperLightTheme;
+
+  return (
+    <PaperProvider theme={paperTheme}>
+      <AppNavigator />
+    </PaperProvider>
+  );
+};
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <AuthProvider>
+      <ExpenseProvider>
+        <MainApp />
+      </ExpenseProvider>
+    </AuthProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
